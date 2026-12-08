@@ -35,15 +35,20 @@ public class AddEditTransactionViewModel extends AndroidViewModel {
             return false;
         }
 
-        double amount;
-        try {
-            amount = Double.parseDouble(amountStr);
-            if (amount <= 0) return false;
-        } catch (NumberFormatException | NullPointerException e) {
+        if (category == null || category.trim().isEmpty()) {
             return false;
         }
 
-        if (category == null || category.trim().isEmpty()) {
+        double amount = -1.0;
+        try {
+            if (amountStr != null) {
+                amount = Double.parseDouble(amountStr.trim());
+            }
+        } catch (NumberFormatException e) {
+            amount = -1.0;
+        }
+
+        if (amount <= 0) {
             return false;
         }
 

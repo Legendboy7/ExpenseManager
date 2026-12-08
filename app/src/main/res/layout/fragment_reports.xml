@@ -6,12 +6,13 @@
     android:layout_height="match_parent"
     android:clipToPadding="false"
     android:orientation="vertical"
-    android:paddingTop="12dp"
+    android:paddingTop="96dp"
     android:paddingBottom="72dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:padding="12dp">
 
         <ImageButton
@@ -21,7 +22,8 @@
             android:layout_alignParentStart="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Previous Month"
-            android:src="@drawable/ic_chevron_left" />
+            android:src="@drawable/ic_chevron_left"
+            app:tint="?attr/colorOnSurface" />
 
         <TextView
             android:id="@+id/tvMonthYear"
@@ -29,6 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:textAppearance="?attr/textAppearanceHeadline6"
+            android:textColor="?attr/colorOnSurface"
             android:textStyle="bold"
             tools:text="October 2025" />
 
@@ -39,7 +42,8 @@
             android:layout_alignParentEnd="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Next Month"
-            android:src="@drawable/ic_chevron_right" />
+            android:src="@drawable/ic_chevron_right"
+            app:tint="?attr/colorOnSurface" />
     </RelativeLayout>
 
     <RadioGroup
@@ -47,7 +51,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:checkedButton="@+id/rbReportExpense"
         android:orientation="horizontal">
 
@@ -58,6 +62,7 @@
             android:layout_weight="1"
             android:buttonTint="#C62828"
             android:text="@string/expense"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="16sp" />
 
         <RadioButton
@@ -67,6 +72,7 @@
             android:layout_weight="1"
             android:buttonTint="#2E7D32"
             android:text="@string/income"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="16sp" />
     </RadioGroup>
 
@@ -74,7 +80,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         app:cardCornerRadius="16dp"
         app:cardElevation="4dp">
 
@@ -108,7 +114,7 @@
         android:id="@+id/rvCategoryReports"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         android:layout_weight="1"
         tools:listitem="@layout/item_category_report" />
 

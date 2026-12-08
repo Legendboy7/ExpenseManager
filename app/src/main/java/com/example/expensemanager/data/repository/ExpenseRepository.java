@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.lifecycle.LiveData;
 
+import com.example.expensemanager.data.cloud.CloudSyncManager;
 import com.example.expensemanager.data.dao.BudgetDao;
 import com.example.expensemanager.data.dao.TransactionDao;
 import com.example.expensemanager.data.db.ExpenseDatabase;
@@ -18,23 +19,34 @@ public class ExpenseRepository {
 
     private final TransactionDao transactionDao;
     private final BudgetDao budgetDao;
+    private final CloudSyncManager cloudSyncManager;
 
     public ExpenseRepository(Application application) {
         ExpenseDatabase db = ExpenseDatabase.getInstance(application);
         transactionDao = db.transactionDao();
         budgetDao = db.budgetDao();
+        cloudSyncManager = new CloudSyncManager();
     }
 
     public void insert(Transaction transaction) {
-        ExpenseDatabase.databaseWriteExecutor.execute(() -> transactionDao.insert(transaction));
+        ExpenseDatabase.databaseWriteExecutor.execute(() -> {
+            transactionDao.insert(transaction);
+            cloudSyncManager.uploadTransaction(transaction);
+        });
     }
 
     public void update(Transaction transaction) {
-        ExpenseDatabase.databaseWriteExecutor.execute(() -> transactionDao.update(transaction));
+        ExpenseDatabase.databaseWriteExecutor.execute(() -> {
+            transactionDao.update(transaction);
+            cloudSyncManager.uploadTransaction(transaction);
+        });
     }
 
     public void delete(Transaction transaction) {
-        ExpenseDatabase.databaseWriteExecutor.execute(() -> transactionDao.delete(transaction));
+        ExpenseDatabase.databaseWriteExecutor.execute(() -> {
+            transactionDao.delete(transaction);
+            cloudSyncManager.deleteCloudTransaction(transaction.getId());
+        });
     }
 
     public LiveData<Transaction> getTransactionById(int id) {
@@ -74,7 +86,10 @@ public class ExpenseRepository {
     }
 
     public void insertOrUpdateBudget(Budget budget) {
-        ExpenseDatabase.databaseWriteExecutor.execute(() -> budgetDao.insertOrUpdate(budget));
+        ExpenseDatabase.databaseWriteExecutor.execute(() -> {
+            budgetDao.insertOrUpdate(budget);
+            cloudSyncManager.uploadBudget(budget);
+        });
     }
 
     public void deleteBudget(Budget budget) {

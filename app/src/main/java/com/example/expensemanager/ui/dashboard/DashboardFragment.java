@@ -16,6 +16,7 @@ import com.example.expensemanager.R;
 import com.example.expensemanager.databinding.FragmentDashboardBinding;
 import com.example.expensemanager.ui.adapter.TransactionAdapter;
 import com.example.expensemanager.utils.CurrencyUtils;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class DashboardFragment extends Fragment {
 
@@ -72,10 +73,16 @@ public class DashboardFragment extends Fragment {
         });
 
         binding.fabAddTransaction.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_dashboard_to_addEdit));
+                Navigation.findNavController(requireView()).navigate(R.id.action_dashboard_to_addEdit));
 
-        binding.btnViewAll.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_dashboard_to_history));
+        binding.btnViewAll.setOnClickListener(v -> {
+            BottomNavigationView bottomNav = requireActivity().findViewById(R.id.bottomNavigation);
+            if (bottomNav != null) {
+                bottomNav.setSelectedItemId(R.id.historyFragment);
+            } else {
+                Navigation.findNavController(requireView()).navigate(R.id.action_dashboard_to_history);
+            }
+        });
     }
 
     @Override

@@ -15,7 +15,9 @@
             app:destination="@id/addEditTransactionFragment" />
         <action
             android:id="@+id/action_dashboard_to_history"
-            app:destination="@id/historyFragment" />
+            app:destination="@id/historyFragment"
+            app:popUpTo="@id/dashboardFragment"
+            app:launchSingleTop="true" />
     </fragment>
 
     <fragment

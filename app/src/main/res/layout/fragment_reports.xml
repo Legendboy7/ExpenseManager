@@ -4,7 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:clipToPadding="false"
+    android:orientation="vertical"
+    android:paddingTop="12dp"
+    android:paddingBottom="72dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -44,6 +47,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
         android:checkedButton="@+id/rbReportExpense"
         android:orientation="horizontal">
 
@@ -53,7 +57,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:buttonTint="#C62828"
-            android:text="@string/expense" />
+            android:text="@string/expense"
+            android:textSize="16sp" />
 
         <RadioButton
             android:id="@+id/rbReportIncome"
@@ -61,7 +66,8 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:buttonTint="#2E7D32"
-            android:text="@string/income" />
+            android:text="@string/income"
+            android:textSize="16sp" />
     </RadioGroup>
 
     <com.google.android.material.card.MaterialCardView
@@ -69,14 +75,14 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginTop="12dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="2dp">
+        app:cardCornerRadius="16dp"
+        app:cardElevation="4dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <TextView
                 android:id="@+id/tvReportTotalLabel"
@@ -94,7 +100,7 @@
                 android:textAppearance="?attr/textAppearanceHeadline5"
                 android:textColor="#C62828"
                 android:textStyle="bold"
-                tools:text="$1,250.00" />
+                tools:text="PKR 1,250.00" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 

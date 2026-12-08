@@ -13,9 +13,6 @@ fragment = "1.8.6"
 recyclerview = "1.4.0"
 cardview = "1.0.0"
 annotation = "1.9.1"
-firebaseBom = "33.9.0"
-playServicesAuth = "21.3.0"
-googleServices = "4.4.2"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -28,10 +25,6 @@ fragment = { group = "androidx.fragment", name = "fragment", version.ref = "frag
 recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
 cardview = { group = "androidx.cardview", name = "cardview", version.ref = "cardview" }
 annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
-firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
-firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
-firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
-play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 navigation-fragment = { group = "androidx.navigation", name = "navigation-fragment", version.ref = "navigation" }
@@ -41,4 +34,3 @@ lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

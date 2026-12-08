@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="expense_categories">
+        <item>Food</item>
+        <item>Transport</item>
+        <item>Utilities</item>
+        <item>Entertainment</item>
+        <item>Shopping</item>
+        <item>Health</item>
+        <item>Education</item>
+        <item>Other Expense</item>
+    </string-array>
+
+    <string-array name="income_categories">
+        <item>Salary</item>
+        <item>Business</item>
+        <item>Investments</item>
+        <item>Freelance</item>
+        <item>Gift</item>
+        <item>Other Income</item>
+    </string-array>
+
+    <string-array name="all_categories_filter">
+        <item>All</item>
+        <item>Food</item>
+        <item>Transport</item>
+        <item>Utilities</item>
+        <item>Entertainment</item>
+        <item>Shopping</item>
+        <item>Health</item>
+        <item>Education</item>
+        <item>Salary</item>
+        <item>Business</item>
+        <item>Investments</item>
+        <item>Freelance</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="transaction_types_filter">
+        <item>All Types</item>
+        <item>Income</item>
+        <item>Expense</item>
+    </string-array>
+</resources>

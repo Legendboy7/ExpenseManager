@@ -5,11 +5,17 @@ public enum TransactionType {
     EXPENSE;
 
     public static TransactionType fromString(String type) {
-        if (type == null) return EXPENSE;
-        try {
-            return TransactionType.valueOf(type.toUpperCase());
-        } catch (IllegalArgumentException e) {
+        if (type == null) {
             return EXPENSE;
         }
+
+        TransactionType result = EXPENSE;
+        try {
+            result = TransactionType.valueOf(type.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            result = EXPENSE;
+        }
+
+        return result;
     }
 }
